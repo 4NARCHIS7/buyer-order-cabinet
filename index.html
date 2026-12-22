@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Учебный прототип кабинета покупателя: ход заявки, подобранные товары, сумма и счёт." />
+    <title>Кабинет покупателя</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231f57e0'/%3E%3Cpath d='M4 5h8M4 8h8M4 11h5' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="root">
+      <!-- Главное видно и без скриптов. После загрузки React заменяет этот текст.
+           Совпадение с order.json проверяет тест. -->
+      <main>
+        <h1>Заявка № 853933</h1>
+        <p>Ждёт вашей оплаты. Счёт DEMO-853933 на 9 из 10 позиций: 131 786 ₽. Можно оплатить сейчас.</p>
+        <p><a href="invoice-demo.pdf" download>Скачать счёт</a>. Счёт учебный, платить по нему нельзя.</p>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

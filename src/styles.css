@@ -1,0 +1,301 @@
+/*
+ * Всё оформление в одном файле: сначала цвета и общие части, потом каркас, страница заявки и остальные экраны.
+ * Правила написаны для телефона, широкий экран описан в конце.
+ */
+:root {
+  --text: #14171f;
+  --soft: #5c6473;
+  --line: #e4e7ec;
+  --ground: #f5f6f8;
+  --accent: #1f57e0;
+  --accent-dark: #1846ba;
+  --accent-light: #eaf0fe;
+  --green: #177a46;
+  --green-light: #e3f5ea;
+  --amber: #8f5200;
+  --amber-light: #fff3d9;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 400 15px/1.45 'Onest Variable', system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1 { font-size: 26px; line-height: 1.2; font-weight: 650; letter-spacing: -0.02em; }
+h2 { font-size: 17px; line-height: 1.3; font-weight: 600; }
+h3 { font-size: 13px; font-weight: 500; color: var(--soft); }
+b { font-weight: 600; }
+p { text-wrap: pretty; }
+small { display: block; font-size: 13px; color: var(--soft); }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg { flex: none; width: 20px; height: 20px; stroke-width: 1.75; }
+:focus-visible { outline: 3px solid #7aa2ff; outline-offset: 2px; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.card { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: 0 1px 2px rgb(20 23 31 / 4%); }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent); color: #fff; font-weight: 550; text-decoration: none; }
+.btn:hover { border-color: var(--accent-dark); background: var(--accent-dark); }
+.btn.quiet { border-color: #cfd5de; background: #fff; color: var(--text); }
+.btn.quiet:hover { background: var(--ground); }
+.btn.soft { border-color: #a9c0f8; background: #fff; color: var(--accent-dark); }
+.btn.soft:hover { background: var(--accent-light); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.again { margin-top: 16px; }
+.link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+.error { margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; background: #fdecea; color: #8c1d18; }
+.status { padding: 4px 12px; border-radius: 99px; font-size: 14px; font-weight: 550; white-space: nowrap; }
+.status.wait { background: var(--amber-light); color: var(--amber); }
+.status.work { background: var(--accent-light); color: var(--accent-dark); }
+.status.done { background: var(--green-light); color: var(--green); }
+.status.off { background: #e9ebef; color: var(--soft); }
+.product { flex: none; display: block; border-radius: 10px; background: #f1f3f6; }
+
+/* Каркас */
+.side { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: #fff; }
+.brand, .account { display: flex; align-items: center; gap: 11px; font-size: 13px; line-height: 1.3; color: var(--soft); text-decoration: none; }
+.brand b, .account b { display: block; font-size: 15px; color: var(--text); }
+.brand svg { width: 38px; height: 38px; padding: 8px; border-radius: 10px; background: var(--accent); color: #fff; }
+.managerSide .brand svg { background: var(--text); }
+.managerSide nav, .account { display: none; }
+.newLink { width: 44px; padding: 0; }
+.newLink span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+nav { position: fixed; inset: auto 0 0; z-index: 1; display: flex; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
+nav a { flex: 1; display: grid; justify-items: center; gap: 2px; padding: 5px 0; border-radius: 10px; font-size: 12px; font-weight: 500; color: var(--soft); text-decoration: none; }
+nav a[aria-current] { color: var(--accent); }
+main { padding: 20px 16px 84px; }
+footer { display: grid; gap: 4px; margin-top: 28px; font-size: 13px; color: var(--soft); }
+footer a, footer .link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 500; color: var(--text); }
+footer svg { width: 18px; height: 18px; }
+
+/* Страница заявки. На телефоне карточки из двух колонок идут одним списком */
+.pageHead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 16px; }
+.back { width: 100%; display: flex; align-items: center; gap: 2px; min-height: 28px; font-size: 14px; color: var(--soft); text-decoration: none; }
+.back:hover { color: var(--text); }
+.back svg { width: 18px; height: 18px; margin-left: -5px; }
+.columns { display: flex; flex-direction: column; gap: 12px; }
+.wideColumn, .narrowColumn { display: contents; }
+.receipt, .nextStep { order: -3; }
+.payment { order: -2; }
+.progress { order: -1; }
+.columns .differences { order: -1; }
+
+.scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.scale > *::before { content: ''; display: block; width: 100%; height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--fill, #1f9d57) calc(var(--progress) * 100%), #e4e7ec 0); }
+.scale .current { --fill: var(--accent); }
+.progress .scale { margin: 18px 0 16px; }
+.progress li { position: relative; display: grid; justify-items: start; align-content: start; font-size: 12px; line-height: 1.35; color: var(--soft); }
+.progress li::before { margin-bottom: 12px; }
+.progress li svg { margin-bottom: 6px; color: #99a1af; }
+.progress .full svg, .progress .part svg { color: #1f9d57; }
+.progress .current svg { color: var(--accent); }
+.progress li b { font-size: 12px; color: var(--soft); }
+.progress .full b, .progress .part b, .progress .current b { color: var(--text); }
+.progress .current span { font-weight: 550; color: var(--accent); }
+.progress p span { color: var(--soft); }
+
+.payment strong { display: block; margin: 4px 0 2px; font-size: 38px; line-height: 1.15; font-weight: 650; letter-spacing: -0.03em; }
+.payment h2 { font-size: 15px; font-weight: 500; color: var(--soft); }
+.payment p, .receipt p, .payer p, .differences p, .cancel p { color: var(--soft); }
+.payment .btn, .receipt .btn, .steps .btn { width: 100%; margin-top: 14px; }
+.steps .btn { margin-top: 0; }
+.payment .long { font-size: 26px; overflow-wrap: anywhere; }
+.bill > div + div, .bill + .bill, .changes { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.bill + .bill strong { font-size: 24px; }
+.changes { display: grid; gap: 6px; font-size: 14px; line-height: 1.4; }
+.receipt { border-color: #bcd0fb; background: #f6f9ff; }
+.payer h2, .cancel h2 { margin-bottom: 8px; }
+.payer p + p { margin-top: 8px; }
+.payer p { overflow-wrap: anywhere; }
+.cancel .btns { margin-top: 12px; }
+button.cancel { align-self: start; }
+
+.differences h2 + p { margin-top: 4px; }
+.differences ul { margin: 8px -8px; }
+.differences button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px; border: 0; border-radius: 10px; background: none; text-align: left; }
+.differences button:hover { background: var(--ground); }
+.differences .product { width: 48px; height: 48px; }
+.differences button b { flex: 1; }
+.differences button svg { color: #99a1af; }
+.differences p { font-size: 13px; }
+
+.history ol { margin-top: 12px; }
+.history li { position: relative; padding: 0 0 14px 20px; }
+.history li::before { content: ''; position: absolute; left: 0; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: #c3cad5; }
+.history li:first-child::before { background: var(--accent); }
+.history li:not(:last-child)::after { content: ''; position: absolute; left: 4px; top: 18px; bottom: -3px; width: 1px; background: var(--line); }
+.history li:last-child { padding-bottom: 0; }
+
+/* Товары */
+.items { padding-bottom: 8px; }
+.counter { margin-left: 4px; font-weight: 500; color: var(--soft); }
+.items h3 svg { width: 18px; height: 18px; }
+.items h3 { display: flex; align-items: center; gap: 8px; margin-top: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.item { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 14px; padding: 14px 0; scroll-margin: 80px; }
+.item + .item { border-top: 1px solid var(--line); }
+.item:focus { outline: none; }
+.item:focus-visible { outline: 3px solid #7aa2ff; outline-offset: 4px; border-radius: 6px; }
+.item .product { grid-row: span 2; width: 56px; height: 56px; }
+.itemName { overflow-wrap: anywhere; }
+.itemName > b { display: block; font-weight: 550; line-height: 1.4; }
+.itemName dl { display: grid; margin-top: 1px; line-height: 1.4; }
+.itemName dt { font-size: 13px; color: var(--soft); }
+.itemName dd + dt { margin-top: 4px; }
+.itemName .offered { font-weight: 550; }
+mark { padding: 1px 0; border-radius: 3px; background: #ffe9b3; color: inherit; }
+.itemPrice { grid-column: 2; display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; gap: 12px; white-space: nowrap; }
+.itemPrice b { font-size: 16px; }
+.itemPrice span { color: var(--soft); }
+.decision { grid-column: 1 / -1; display: grid; gap: 12px; margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: #fff8e8; font-size: 14px; }
+.decision > p { display: flex; gap: 10px; }
+.decision svg, .decided svg { width: 18px; height: 18px; margin-top: 1px; color: var(--amber); }
+.decided { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 8px; font-size: 14px; color: var(--soft); }
+.decided p { flex: 1 1 200px; }
+.decided svg { align-self: start; color: var(--green); }
+.decided b { color: var(--green); }
+.decided .again { margin-top: 16px; }
+.link { min-height: 32px; }
+.total { display: flex; justify-content: space-between; align-items: baseline; margin: 0 -20px; padding: 16px 20px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 550; }
+.total b { font-size: 21px; letter-spacing: -0.02em; }
+.openItems { margin: 0 -20px; padding: 0 20px; border-top: 1px solid var(--line); }
+.openItems .product { opacity: 0.55; filter: grayscale(1); }
+h2 + .openItems { border-top: 0; }
+
+/* Списки заявок и документов */
+.list { margin-top: 16px; padding: 0 20px; }
+.list li + li { border-top: 1px solid var(--line); }
+.list .row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 16px; padding: 16px 0; text-decoration: none; }
+.list .row > b { font-size: 16px; }
+a.row:hover > b { color: var(--accent); }
+.orders { display: grid; gap: 12px; margin-top: 16px; }
+.orderCard { display: grid; gap: 14px; text-decoration: none; }
+.orderCard:hover { border-color: #b9c6e6; }
+.orderCard p { color: var(--soft); }
+.orderTop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.orderTop > b { font-size: 18px; }
+.orderTop .rowSum { width: 100%; text-align: left; }
+.thumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.thumbs .product { width: 40px; height: 40px; }
+.thumbs small { margin-left: 4px; }
+.rowSum { text-align: right; }
+.rowSum b { font-size: 16px; }
+.list .status, .list .btn { justify-self: start; }
+.rowEnd { justify-self: end; }
+.lead { margin-top: 6px; color: var(--soft); }
+.void b { color: var(--soft); text-decoration: line-through; }
+.headRow { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.company { max-width: 640px; margin-top: 16px; padding: 4px 20px; }
+.company div { padding: 13px 0; }
+.company div + div { border-top: 1px solid var(--line); }
+.company dt { font-size: 13px; color: var(--soft); }
+.company dd { font-weight: 500; overflow-wrap: anywhere; }
+.orders + .reset { margin-top: 16px; }
+.reset p { margin: 2px 0 12px; color: var(--soft); }
+.steps li { display: grid; gap: 10px; padding: 14px 0; }
+.steps li + li { border-top: 1px solid var(--line); }
+.steps li:last-child { padding-bottom: 0; }
+
+/* Формы */
+label { display: grid; gap: 4px; font-size: 13px; color: var(--soft); }
+input, select { width: 100%; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid #b4bcc9; border-radius: 10px; background: #fff; color: var(--text); font-size: 16px; }
+.newOrder { max-width: 840px; }
+.newOrder .card { margin: 16px 0; }
+.newOrder li { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.newOrder li:first-child { padding-top: 0; }
+.newOrder li > :first-child { grid-column: 1 / -1; }
+.newOrder li .link { justify-self: start; }
+.newOrder .card > .btn { margin-top: 16px; }
+.offerForm { grid-column: 1 / -1; display: grid; gap: 10px; margin-top: 10px; padding: 14px; border-radius: 10px; background: var(--ground); }
+.itemActions { grid-column: 1 / -1; margin-top: 10px; }
+
+.paymentPage { max-width: 620px; }
+.paymentPage form, .result { display: grid; gap: 16px; }
+.paymentPage strong { margin-top: -12px; font-size: 34px; line-height: 1.15; font-weight: 650; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+.facts { display: grid; gap: 10px; }
+.facts dt { font-size: 13px; color: var(--soft); }
+fieldset { display: grid; gap: 4px; margin: 0; padding: 14px 16px; border: 0; border-radius: 10px; background: var(--amber-light); }
+legend { float: left; padding: 0; font-weight: 600; }
+fieldset label { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 15px; color: var(--text); }
+fieldset input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.result { justify-items: center; padding: 40px 24px; text-align: center; }
+.result svg { width: 48px; height: 48px; color: var(--green); }
+.result h2 { font-size: 21px; }
+.result p { color: var(--soft); }
+.result .spin { color: var(--accent); animation: spin 1s linear infinite; }
+@keyframes spin { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .result .spin { animation-duration: 6s; } }
+
+@media (min-width: 700px) {
+  .orderTop .rowSum { width: auto; margin-left: auto; text-align: right; }
+  .decided .link { margin-left: 0; }
+  .itemName dl { grid-template-columns: 88px minmax(0, 1fr); gap: 2px 8px; }
+  .itemName dt { line-height: 1.6; }
+  .itemName dd + dt { margin-top: 0; }
+  .progress li { font-size: 13px; }
+  .progress li b { font-size: 14px; }
+  .item { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 0 16px; padding: 16px 0; }
+  .item .product { grid-row: auto; width: 64px; height: 64px; }
+  .itemPrice { grid-column: 3; display: block; text-align: right; }
+  .itemPrice b { display: block; line-height: 1.35; }
+  .itemPrice span { font-size: 13px; }
+  .decision, .decided, .offerForm, .itemActions { grid-column: 2 / -1; }
+  div.decision { grid-template-columns: 1fr auto; align-items: center; }
+  .decision .btn { min-height: 38px; padding: 0 14px; font-size: 14px; }
+  .documents .row { grid-template-columns: 190px 1fr 130px 130px 130px; }
+  .list .btn { justify-self: end; }
+
+  .newOrder li { grid-template-columns: 1fr 130px 100px auto; align-items: end; }
+  .newOrder li > :first-child { grid-column: auto; }
+  .offerForm { grid-template-columns: repeat(3, 1fr); }
+  .offerForm .wide { grid-column: 1 / -1; }
+}
+
+@media (min-width: 700px) and (max-width: 959px) {
+  .payment .btn, .receipt .btn, .steps .btn { width: auto; }
+}
+
+/* Большой планшет: меню слева узкой полосой, заявка в две колонки */
+@media (min-width: 960px) {
+  h1 { font-size: 30px; }
+  .shell { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100vh; background: linear-gradient(to right, #fff calc(var(--side) - 1px), var(--line) 0 var(--side), transparent 0); --side: 96px; }
+  .side { position: sticky; top: 0; height: 100vh; flex-direction: column; justify-content: flex-start; gap: 20px; padding: 24px 8px 20px; border: 0; background: none; }
+  .brand > span { display: none; }
+  nav { position: static; flex-direction: column; width: 100%; padding: 0; border: 0; }
+  nav a { flex: none; }
+  nav a:hover { background: var(--ground); }
+  nav a[aria-current] { background: var(--accent-light); color: var(--accent-dark); }
+  .managerSide nav { display: flex; }
+  main { width: 100%; max-width: 1240px; padding: 28px; }
+  div.decision { grid-template-columns: 1fr; }
+  .columns { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: 20px; }
+  .wideColumn, .narrowColumn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .card { padding: 24px; }
+  .items { padding-bottom: 8px; }
+  .total, .openItems { margin: 0 -24px; padding-left: 24px; padding-right: 24px; }
+  .list { padding-top: 0; padding-bottom: 0; }
+  .company { padding: 6px 24px; }
+  .company div { display: grid; grid-template-columns: 160px 1fr; }
+  .company dt { font-size: 15px; }
+  footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  footer a, footer .link { flex: none; }
+}
+
+/* Компьютер: меню с названиями, данными покупателя и кнопкой новой заявки */
+@media (min-width: 1200px) {
+  div.decision { grid-template-columns: 1fr auto; }
+  .shell { --side: 256px; }
+  .side { align-items: stretch; padding: 24px 16px 20px; }
+  .brand { padding: 0 6px; }
+  .brand > span { display: block; }
+  .newLink { width: auto; }
+  .newLink span { position: static; width: auto; height: auto; clip-path: none; }
+  nav { gap: 2px; }
+  nav a { display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; font-size: 15px; }
+  .account { display: flex; margin-top: auto; padding: 16px 6px 0; border-top: 1px solid var(--line); }
+  .account b { font-size: 14px; }
+  .avatar { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #e4e9f2; font-weight: 600; color: #3b4557; }
+  main { padding: 28px 36px; }
+  .columns { grid-template-columns: minmax(0, 1fr) 340px; }
+}

@@ -1,0 +1,14 @@
+# Запуск на сервере: docker compose up -d --build
+# Порт открыт только для самой машины, наружу HTTPS отдаёт веб-сервер перед ним.
+services:
+  cabinet:
+    build: .
+    restart: unless-stopped
+    mem_limit: 256m
+    ports:
+      - "127.0.0.1:${CABINET_PORT:-3010}:3000"
+    volumes:
+      - cabinet-data:/data
+
+volumes:
+  cabinet-data:
